@@ -273,7 +273,7 @@ src/server.ts  (node:http, bez frameworka)
 | `public/index.html` | Cały frontend: HTML, CSS i JS w jednym pliku, z jasnym i ciemnym motywem. |
 | `PRODUCT.md` | Opis produktu i zasady projektowe interfejsu. |
 | `SPEC.md`, `tasks/` | Specyfikacja algorytmu (e1RM, RPE, backtest) i plan zadań. |
-| `AGENTS.md`, `CLAUDE.md` | Zasady pracy dla agentów AI. `CLAUDE.md` tylko importuje `AGENTS.md`. |
+| `AGENTS.md` | Zasady pracy dla agentów AI. |
 | `dockerhub-description.md` | Opis repozytorium na Docker Hub. |
 | `docker-compose.yml` | Uruchomienie z gotowego obrazu z Docker Hub. |
 | `src/exercises-pl.json` | Mapa `exercise_template_id → polska nazwa` (454 ćwiczenia wbudowane w Hevy). |
