@@ -1,6 +1,6 @@
 services:
   hevy-companion:
-    image: kpa90/hevy-companion:latest
+    image: ghcr.io/kacperpaluch/hevy-companion:latest
     restart: unless-stopped
     ports:
       - "3000:3000"

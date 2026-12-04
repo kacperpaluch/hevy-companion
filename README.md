@@ -1,6 +1,6 @@
 # Hevy Companion
 
-[![Docker Hub](https://img.shields.io/docker/pulls/kpa90/hevy-companion?logo=docker)](https://hub.docker.com/r/kpa90/hevy-companion)
+[![image](https://github.com/kacperpaluch/hevy-companion/actions/workflows/image.yml/badge.svg)](https://github.com/kacperpaluch/hevy-companion/actions/workflows/image.yml)
 
 Prywatna aplikacja do prowadzenia progresji na siłowni na bazie danych z [Hevy](https://hevy.com).
 Robi **podwójną progresję (double progression)** zgodną z [ARF](https://arf.edu.pl/jak-progresowac-na-silowni/),
@@ -25,7 +25,7 @@ Potrzebny jest klucz API Hevy (wymaga Hevy Pro): Hevy → Settings → Developer
 
 ### Docker
 
-Obraz jest dostępny na [Docker Hub](https://hub.docker.com/r/kpa90/hevy-companion) (`linux/amd64` i `linux/arm64`).
+Obraz `ghcr.io/kacperpaluch/hevy-companion` (`linux/amd64` i `linux/arm64`) buduje GitHub Actions po każdym pushu na `main`, gdy przejdą testy (`.github/workflows/image.yml`).
 Pobierz [`docker-compose.yml`](docker-compose.yml), wpisz swój klucz w `HEVY_API_KEY` i uruchom:
 
 ```bash
@@ -36,7 +36,7 @@ docker compose logs -f   # logi
 ```yaml
 services:
   hevy-companion:
-    image: kpa90/hevy-companion:latest
+    image: ghcr.io/kacperpaluch/hevy-companion:latest
     restart: unless-stopped
     ports:
       - "3000:3000"
@@ -60,7 +60,7 @@ Plik działa też jako stack w Portainerze (wszystkie zmienne są w `environment
 | `TZ` | — | Strefa czasowa kontenera. |
 
 - Ustawienia (`config.json`) są w wolumenie `hevy-companion_data`, więc przetrwają aktualizację obrazu i restart.
-- Aktualizacja: `docker compose pull && docker compose up -d`. Każde wydanie ma też stały tag z hashem commita, np. `kpa90/hevy-companion:89ea3ef`.
+- Aktualizacja: `docker compose pull && docker compose up -d`. Każde wydanie ma też stały tag z hashem commita, np. `ghcr.io/kacperpaluch/hevy-companion:89ea3ef`.
   Żeby wrócić do poprzedniej wersji, wpisz ten tag zamiast `:latest`.
 - Przenosiny ustawień ze starej instalacji z katalogiem `./data`: `docker compose cp data/config.json hevy-companion:/app/data/config.json`.
 - Port 3000 bez logowania: **nie wystawiaj go do internetu.** Tylko sieć domowa albo VPN (np. Tailscale).
@@ -274,8 +274,8 @@ src/server.ts  (node:http, bez frameworka)
 | `PRODUCT.md` | Opis produktu i zasady projektowe interfejsu. |
 | `SPEC.md`, `tasks/` | Specyfikacja algorytmu (e1RM, RPE, backtest) i plan zadań. |
 | `AGENTS.md` | Zasady pracy dla agentów AI. |
-| `dockerhub-description.md` | Opis repozytorium na Docker Hub. |
-| `docker-compose.yml` | Uruchomienie z gotowego obrazu z Docker Hub. |
+| `docker-compose.yml` | Uruchomienie z gotowego obrazu z ghcr.io. |
+| `.github/workflows/image.yml` | Testy i obraz w ghcr.io po pushu na `main`. |
 | `src/exercises-pl.json` | Mapa `exercise_template_id → polska nazwa` (454 ćwiczenia wbudowane w Hevy). |
 | `scripts/update-pl-names.mjs` | Odświeża `exercises-pl.json` z publicznej wersji webowej Hevy. |
 | `data/config.json` | Twoje ustawienia (w `.gitignore`). |

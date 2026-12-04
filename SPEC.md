@@ -139,7 +139,7 @@ Opis trafi do README. Zmiana w kodzie tylko przy `backtest` (eksport `ruleFor`/`
 ## Stack
 - Node 26+ (uruchamia TypeScript bez kompilacji), `node:http`, `node:test`.
 - Frontend: jeden plik HTML/CSS/JS bez frameworka.
-- Docker `node:26-alpine`, obraz `kpa90/hevy-companion` (amd64 + arm64).
+- Docker `node:26-alpine`, obraz `ghcr.io/kacperpaluch/hevy-companion` (amd64 + arm64).
 - Zero zależności npm.
 
 ## Komendy
